@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-  <meta name="google-site-verification" content="e96VqdhgIW4yHocmyQR0MpBi4liufxUF9Wn9D7uEQrM" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rishab C V · CSE Student, VIT Chennai · Data, Business and Code</title>
 <meta name="claude:search" content="Personal portfolio website for a computer science student who works across data, business and code. A 3D particle cloud morphs between initials, a globe, a dumbbell and a helix in the hero; projects scroll sideways with their own animated visuals and open into detail pop-ups; service cards stack on scroll; visitors can type into a working terminal and send a message through a contact form. Electric cobalt, warm white and orange-red with a wide display typeface.">
 <meta name="description" content="Rishab C V (Rishab CV) is a Computer Science student at VIT Chennai building analytics, machine learning and AWS cloud projects. Open to business analyst and data internships, freelance data work and online fitness coaching.">
 <meta name="author" content="Rishab C V">
 <meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="e96VqdhgIW4yHocmyQR0MpBi4liufxUF9Wn9D7uEQrM" />
 <link rel="canonical" href="https://rishabcv-eng.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rishabcv-eng.github.io/">
@@ -110,7 +110,7 @@ a{color:inherit}
 <div>
 <span class="hello"><i></i>Open to internships · Chennai, India</span>
 <h1 id="name" aria-label="Rishab C V">Rishab C V</h1>
-<p class="role">CSE student at VIT Chennai. Part <b id="rot">analyst</b>, the rest builder. I turn data into decisions and ideas into working things.</p>
+<p class="role">CSE student at VIT Chennai. Part <b id="rot">analyst</b>, part builder. I turn data into decisions and ideas into working things.</p>
 <div class="cta"><a class="btn hot mag" href="#work">See my work</a><a class="btn ghost mag" href="#contact">Work with me</a></div>
 </div>
 <div class="stage" id="stage" aria-hidden="true"></div>
@@ -385,7 +385,7 @@ cloud.addEventListener("mouseleave",()=>hl(null));
 cloud.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=b.getAttribute("aria-pressed")==="true";hl(on?null:b.dataset.s);if(!on&&!fine)work.scrollIntoView()});
 
 const nm=$("name");nm.innerHTML=["Rishab","C V"].map(w=>`<span class="ln" aria-hidden="true">${[...w].map(ch=>ch===" "?" ":`<span class="ch">${ch}</span>`).join("")}</span>`).join("");
-const words=["analyst","builder","strategist","coach"];let wi=0;const rot=$("rot");
+const words=["analyst","strategist","coach","athlete"];let wi=0;const rot=$("rot");
 setInterval(()=>{wi=(wi+1)%words.length;const w=words[wi];let i=0;const sc=setInterval(()=>{rot.textContent=w.split("").map((c,j)=>j<i?c:"abcdefghijklmnopqrstuvwxyz"[Math.random()*26|0]).join("");if(++i>w.length){clearInterval(sc);rot.textContent=w}},40)},2600);
 
 const mq=$("marq");mq.innerHTML=Array(2).fill(["Data analytics","Valuation models","Machine learning","AWS serverless","Web apps","Fitness coaching","Freelance","Open to internships"].map(t=>`<span>${t}</span>`).join("")).join("");
