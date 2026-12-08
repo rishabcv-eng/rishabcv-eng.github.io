@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rishab C V</title>
+<meta name="claude:search" content="Personal portfolio website for a computer science student who works across data, business and code. A 3D particle cloud morphs between initials, a globe, a dumbbell and a helix in the hero; projects scroll sideways with their own animated visuals and open into detail pop-ups; service cards stack on scroll; visitors can type into a working terminal and send a message through a contact form. Electric cobalt, warm white and orange-red with a wide display typeface.">
+<meta name="description" content="Rishab C V, CSE student at VIT Chennai working across data, business and code. Open to internships, freelance work and online fitness coaching.">
+<meta name="theme-color" content="#2433ff">
+<meta property="og:title" content="Rishab C V">
+<meta property="og:description" content="Data, business and code. Open to internships, freelance work and fitness coaching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#2433ff;--paper:#f4f3ef;--ink:#0d0f1a;--ink2:#171a29;--mute:#5d6070;--hot:#ff5631;--green:#0fa968;--line:#dcdad3;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.03em}
+h2{font-size:clamp(36px,6vw,80px);font-weight:900}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px)}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;will-change:transform}
+.btn.hot{background:var(--hot);color:#fff}
+.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.sw>span{display:inline-block}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#load{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,48px);animation:bye .01s 4s forwards}
+#load .n{font:900 clamp(90px,22vw,300px)/.8 Unbounded,sans-serif;letter-spacing:-.06em}
+#load .n small{font-size:.3em;color:var(--hot)}
+#load .t{display:flex;justify-content:space-between;font:600 14px "JetBrains Mono",monospace;color:#8b90ad}
+#load .bar{height:3px;background:#ffffff1a;margin-top:18px}
+#load .bar i{display:block;height:100%;width:0;background:var(--hot)}
+#load.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.8,0,.2,1)}
+@keyframes bye{to{visibility:hidden}}
+#cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--hot);pointer-events:none;z-index:99;display:none;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;color:#fff;transition:width .3s,height .3s,margin .3s,background .3s}
+#cur span{opacity:0;transition:opacity .2s}
+#cur.big{width:46px;height:46px;margin:-23px 0 0 -23px;background:#ff563166}
+#cur.view{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--hot)}
+#cur.view span{opacity:1}
+@media (pointer:fine){#cur{display:flex}}
+.nav{position:fixed;inset:14px 0 auto;z-index:20;pointer-events:none}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:2px;background:#0d0f1ae6;backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:6px;flex-wrap:wrap}
+.pill a{text-decoration:none;padding:8px 14px;border-radius:999px;font:600 14px Inter,sans-serif}
+.pill a:hover{background:#ffffff1f}
+.pill .me{font:900 15px Unbounded,sans-serif}
+.pill .me b{color:var(--hot)}
+.pill .go,.pill .go:hover{background:var(--hot)}
+.mus{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.mus:hover{background:#ffffff1f}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:4px;background:currentColor;border-radius:2px}
+.mus[aria-pressed=true]{color:var(--hot)}
+.mus[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite}
+.mus[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.3s}.mus[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.6s}.mus[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{50%{height:14px}}
+@media(max-width:640px){.mus .ml{display:none}}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(0);z-index:30}
+@media(max-width:640px){.pill .hide{display:none}}
+</style>
+<div id="load" aria-hidden="true"><div class="t"><span>rcv · portfolio 2026</span><span>loading</span></div><div><div class="n"><span id="ln">0</span><small>%</small></div><div class="bar"><i id="lb"></i></div></div></div>
+<div id="cur"><span>View</span></div>
+<div id="prog"></div>
+<nav class="nav"><div class="wrap">
+<div class="pill"><a class="me" href="#top">rcv<b>.</b></a></div>
+<div class="pill"><button type="button" id="mus" class="mus" aria-pressed="false" aria-label="Play music"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="ml">Music</span></button><a class="hide" href="#work">Work</a><a class="hide" href="#hats">Services</a><a class="hide" href="#about">About</a><a class="go" href="#contact">Hire me</a></div>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(90% 80% at 75% 40%,#3a48ff 0%,var(--blue) 45%,#1622c9 100%);color:#fff;position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:110px 0 64px}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%;pointer-events:none}
+.hgrid a,.hgrid button{pointer-events:auto}
+.hello{font:600 15px Inter,sans-serif;display:inline-flex;gap:10px;align-items:center;background:#ffffff1a;backdrop-filter:blur(6px);padding:8px 16px;border-radius:999px}
+.hello i{width:9px;height:9px;border-radius:50%;background:#53f29a;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #53f29a88}70%,100%{box-shadow:0 0 0 10px #53f29a00}}
+.hero h1{font-size:clamp(60px,8.6vw,140px);font-weight:900;letter-spacing:-.055em;line-height:.86;margin:24px 0 0}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 .ch{display:inline-block}
+.role{font:500 clamp(18px,1.8vw,22px)/1.45 Inter,sans-serif;margin:24px 0 28px;max-width:28em}
+.role b{display:inline-block;background:var(--hot);color:#fff;padding:0 10px;border-radius:8px;font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{min-height:min(560px,70svh)}
+@media(max-width:900px){.hero{align-items:flex-start;padding-top:90px}.hgrid{grid-template-columns:minmax(0,1fr)}.stage{order:-1;min-height:46svh}.hero h1{font-size:clamp(56px,17vw,120px)}}
+</style>
+<header class="hero" id="top">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap hgrid">
+<div>
+<span class="hello"><i></i>Open to internships · Chennai, India</span>
+<h1 id="name" aria-label="Rishab C V">Rishab C V</h1>
+<p class="role">CSE student at VIT Chennai. Part <b id="rot">analyst</b>, the rest builder. I turn data into decisions and ideas into working things.</p>
+<div class="cta"><a class="btn hot mag" href="#work">See my work</a><a class="btn ghost mag" href="#contact">Work with me</a></div>
+</div>
+<div class="stage" id="stage" aria-hidden="true"></div>
+</div>
+</header>
+
+<style>
+.marq{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:20px 0;transform:rotate(-1.5deg);margin:-16px -12px 0;position:relative;z-index:3}
+.marq div{display:inline-flex;gap:34px;font:700 clamp(20px,2.6vw,32px) Unbounded,sans-serif;will-change:transform}
+.marq span{display:inline-flex;gap:34px;align-items:center}
+.marq span::after{content:"✦";color:var(--hot)}
+</style>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.big{font:700 clamp(26px,3.6vw,46px)/1.2 Unbounded,sans-serif;letter-spacing:-.03em;margin:0}
+.big .w{opacity:.15;transition:opacity .3s}
+.big .w.on{opacity:1}
+.big em{font-style:normal;color:var(--blue)}
+.term{background:var(--ink);color:#d9dcf5;border-radius:20px;box-shadow:0 40px 80px #2433ff2e;font:14px/1.6 "JetBrains Mono",monospace;overflow:hidden}
+.term .bar{display:flex;gap:8px;align-items:center;padding:12px 14px;background:#191c2b;font-size:12px;color:#8b90ad}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .bar i+i{background:#febc2e}.term .bar i+i+i{background:#28c840}
+.term .bar span{margin-left:auto}
+#out{height:280px;overflow:auto;padding:16px 16px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .p{color:#7cf0b4}#out .h{color:var(--hot)}#out .d{color:#8b90ad}#out a{color:#9fb3ff}
+.inrow{display:flex;gap:8px;align-items:center;padding:0 16px 12px}
+.inrow span{color:#7cf0b4}
+#cmd{flex:1;background:none;border:0;color:#fff;font:16px "JetBrains Mono",monospace;outline:none;caret-color:var(--hot);min-height:36px}
+.hints{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}
+.hints button{font:12px "JetBrains Mono",monospace;background:#1f2336;color:#c4c8e8;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;min-height:32px}
+.hints button:hover{background:var(--hot);color:#fff}
+@media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="about"><div class="wrap intro">
+<p class="big" id="manifesto">I'm a CSE student who cares about the <em>business</em> behind the code. Valuation models, ML in the browser, serverless apps on AWS. Aiming at analyst, then consulting and strategy. Off-screen it's sports and the gym.</p>
+<div class="term" role="region" aria-label="Interactive terminal">
+<div class="bar"><i></i><i></i><i></i><span>talk to my terminal</span></div>
+<div id="out" aria-live="polite"></div>
+<form class="inrow" id="tform"><span>❯</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Type a command" placeholder="type help"></form>
+<div class="hints" id="hints"></div>
+</div>
+</div></section>
+
+<style>
+#work{background:var(--ink);color:#fff}
+.whead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.whead p{color:#a6a9bd;max-width:26em;margin:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 30px}
+.filters button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #ffffff33;background:none;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.filters sup{font-size:10px;margin-left:3px}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--ink2);border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;border:1px solid #ffffff14;padding:0;font:inherit;color:#fff;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s,filter .3s,border-color .3s;animation:cin .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d)*70ms)}
+@keyframes cin{from{opacity:0;transform:translateY(30px)}}
+.card:hover{transform:translateY(-8px);border-color:#ffffff40}
+.card.dim{opacity:.18;filter:grayscale(1)}
+.viz{height:220px;background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.card:nth-child(3n+2) .viz{background:#262a40}
+.card:nth-child(3n) .viz{background:var(--hot)}
+.viz svg{position:absolute;inset:0;width:100%;height:100%}
+.viz .tagv{position:absolute;left:14px;top:12px;font:600 12px "JetBrains Mono",monospace;background:#0000004d;padding:4px 9px;border-radius:999px;z-index:1}
+.viz .idx{position:absolute;right:16px;bottom:6px;font:900 54px/1 Unbounded,sans-serif;color:#ffffff26;z-index:1}
+.cbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cbody b{color:var(--hot);font:600 13px Inter,sans-serif}
+.cbody h3{font-size:23px;font-weight:700}
+.cbody p{margin:0;color:#a6a9bd;font-size:15px}
+.cbody .open{margin-top:auto;padding-top:12px;font:600 14px Inter,sans-serif;display:flex;justify-content:space-between}
+</style>
+<section class="sec" id="work"><div class="wrap">
+<div class="whead"><h2 class="split">Things I've built.</h2><p>Ten projects, each from a real question. Click one to open it.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+<div class="track" id="track"></div>
+</div></section>
+
+<style>
+#hats{background:var(--paper)}
+.hstack{display:grid;gap:24px;margin-top:40px}
+.hat{position:sticky;top:calc(90px + var(--i)*26px);border-radius:28px;padding:clamp(26px,4vw,48px);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);min-height:min(560px,76svh);box-shadow:0 -20px 50px #0d0f1a22;transform-origin:top center}
+.hat .num{font:900 clamp(80px,12vw,170px)/.85 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:2px #ffffff88}
+.hat h3{font-size:clamp(30px,4vw,52px);font-weight:900;margin-top:14px}
+.hat p{margin:16px 0 0;font-size:18px;opacity:.9;max-width:26em}
+.hat ul{list-style:none;padding:0;margin:0;display:grid;gap:0;align-self:center}
+.hat li{padding:16px 0;border-bottom:1px solid #ffffff40;font:600 clamp(17px,1.8vw,21px) Inter,sans-serif;display:flex;justify-content:space-between;gap:12px}
+.hat li::after{content:"↗";opacity:.6}
+.hat li a{color:#fff}
+.hat .btn{background:#fff;color:var(--ink);margin-top:26px}
+@media(max-width:860px){.hat{grid-template-columns:minmax(0,1fr);position:relative;top:auto}}
+</style>
+<section class="sec" id="hats"><div class="wrap">
+<h2 class="split">Three hats. One guy.</h2>
+<div class="hstack">
+<article class="hat" style="--i:0;background:var(--blue)"><div><span class="num">01</span><h3>Intern with me</h3><p>Business analysis, data analytics and consulting roles, where a technical background is an edge.</p><a class="btn mag" href="#contact" data-topic="Internship">Talk internships</a></div><ul><li>Excel models and valuation</li><li>SQL, Python and pandas</li><li>Dashboards and write-ups</li><li>Cloud and full-stack when needed</li></ul></article>
+<article class="hat" style="--i:1;background:var(--hot)"><div><span class="num">02</span><h3>Hire me freelance</h3><p>Small, well-defined jobs, delivered fast and explained plainly. Directly, or on Fiverr and Upwork.</p><a class="btn mag" href="#contact" data-topic="Freelance project">Start a project</a></div><ul><li>Data cleaning in Excel and Python</li><li>Spreadsheet models and reports</li><li>Websites for shops and businesses</li><li>Automation scripts</li></ul></article>
+<article class="hat" style="--i:2;background:var(--ink)"><div><span class="num">03</span><h3>Train with me</h3><p>Online fitness coaching that fits a student or office schedule, from someone who lifts and plays sports.</p><a class="btn mag" href="#contact" data-topic="Fitness coaching">Start coaching</a></div><ul><li>A plan built around your week</li><li>Simple, sustainable diet guidance</li><li>Weekly check-ins</li><li><a href="https://rishabcv-eng.github.io/bodycomp/" rel="noopener">Progress via my body-fat estimator</a></li></ul></article>
+</div>
+</div></section>
+
+<style>
+#skills{padding-top:0}
+.sk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.nums div{background:var(--card);border-radius:20px;padding:20px}
+.nums strong{display:block;font:900 clamp(34px,4.4vw,52px)/1 Unbounded,sans-serif;color:var(--blue)}
+.nums span{font-size:14px;color:var(--mute)}
+.cloud{display:flex;flex-wrap:wrap;gap:10px}
+.cloud button{font:600 clamp(15px,1.6vw,19px) Inter,sans-serif;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .2s;min-height:48px}
+.cloud button:hover,.cloud button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(-3deg) scale(1.05)}
+.cloud .g{width:100%;font:600 13px Inter,sans-serif;color:var(--mute);margin:14px 0 0}
+.cloud .g:first-child{margin-top:0}
+#skmsg{min-height:1.6em;margin-top:18px;font-weight:600;color:var(--hot)}
+@media(max-width:860px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="skills"><div class="wrap sk">
+<div><h2 class="split">The toolkit.</h2>
+<div class="nums">
+<div><strong data-n="10">0</strong><span>projects shipped</span></div>
+<div><strong data-n="2.84" data-s="%">0</strong><span>body-fat error vs DXA</span></div>
+<div><strong data-n="56" data-s="%">0</strong><span>traffic model gap found</span></div>
+<div><strong data-n="20" data-s="k+">0</strong><span>ad-block rules compiled</span></div>
+</div></div>
+<div><div class="cloud" id="cloud"></div><p id="skmsg" aria-live="polite">Hover or tap a skill to light up the projects that use it.</p></div>
+</div></section>
+
+<style>
+#contact{background:var(--hot);color:#fff;position:relative;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+#contact h2{font-size:clamp(48px,8vw,120px);letter-spacing:-.05em}
+#contact .lead{font-size:19px;max-width:24em}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.topics button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.topics button[aria-pressed=true]{background:#fff;color:var(--hot)}
+.form{background:#fff;color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:0 30px 60px #9a1c0055}
+.form label{display:grid;gap:6px;font:600 14px Inter,sans-serif}
+.form input,.form textarea{font:16px Inter,sans-serif;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--blue)}
+.form .btn{justify-self:start;background:var(--ink);color:#fff}
+.direct{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.direct code{font:600 clamp(16px,2vw,20px) "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.direct button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+#copied{min-height:1.5em;font-weight:600;margin:10px 0 0}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="contact"><div class="wrap cgrid">
+<div>
+<h2 class="split">Let's make something.</h2>
+<p class="lead">Pick what it's about, write a line, and it lands straight in my inbox.</p>
+<div class="direct"><code id="email">rishabcv@gmail.com</code><button type="button" id="copy">Copy</button><a href="mailto:rishabcv@gmail.com" id="mailto" style="font-weight:600">Mail app ↗</a></div>
+<p id="copied" aria-live="polite"></p>
+</div>
+<div>
+<div class="topics" id="topics" role="group" aria-label="Topic"></div>
+<form class="form" id="form" action="https://formsubmit.co/rishabcv@gmail.com" method="POST">
+<input type="hidden" name="_subject" id="subj" value="Internship enquiry from your website">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="topic" id="topicField" value="Internship">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Your email<input type="email" name="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" rows="4" required></textarea></label>
+<button class="btn mag" type="submit">Send message →</button>
+</form>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:#a6a9bd;font-size:14px;overflow:hidden}
+footer .huge{font:900 clamp(56px,17vw,260px)/.8 Unbounded,sans-serif;color:#fff;letter-spacing:-.07em;padding:40px 0 10px;white-space:nowrap;text-align:center}
+footer .huge span{color:var(--hot)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
+footer a{color:#fff;text-decoration:none}
+footer .soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-block:28px 10px}
+.sl{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:20px;background:var(--ink2);border:1px solid #ffffff1a;transition:background .3s,transform .3s,border-color .3s}
+.sl svg{width:34px;height:34px;flex:none}
+.sl span{display:grid;flex:1}
+.sl b{font:700 clamp(18px,2vw,24px) Unbounded,sans-serif;color:#fff}
+.sl small{font:500 14px "JetBrains Mono",monospace;color:#a6a9bd;overflow-wrap:anywhere}
+.sl i{font-style:normal;font-size:22px;transition:transform .3s}
+.sl:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-4px)}
+.sl:first-child:hover{background:#0a66c2;border-color:#0a66c2}
+.sl:hover small{color:#fff}
+.sl:hover i{transform:translate(4px,-4px)}
+@media(max-width:640px){footer .soc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+<div class="huge" aria-hidden="true">rishab<span>.</span>cv</div>
+<div class="wrap soc">
+<a class="sl" href="https://www.linkedin.com/in/rishab-cv/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span><b>LinkedIn</b><small>linkedin.com/in/rishab-cv</small></span><i>↗</i></a>
+<a class="sl" href="https://github.com/rishabcv-eng" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span><b>GitHub</b><small>github.com/rishabcv-eng</small></span><i>↗</i></a>
+</div>
+<div class="wrap"><span>© <span id="yr">2026</span> Rishab C V · Built from scratch</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<style>
+dialog{border:0;border-radius:28px;padding:0;max-width:min(780px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 40px 100px #0008}
+dialog[open]{animation:pop .45s cubic-bezier(.2,.8,.2,1.1)}
+@keyframes pop{from{transform:scale(.9) translateY(30px);opacity:0}}
+dialog::backdrop{background:#0d0f1acc;backdrop-filter:blur(6px)}
+dialog .viz{height:250px}
+.mbody{padding:26px clamp(20px,4vw,36px) 32px;display:grid;gap:12px}
+.mbody h3{font-size:clamp(26px,4vw,40px);font-weight:900}
+.mbody .metric{font:700 18px Inter,sans-serif;color:var(--hot)}
+.mbody ul{margin:0;padding-left:20px;color:var(--mute)}
+.mbody .stack{display:flex;flex-wrap:wrap;gap:6px}
+.mbody .stack span{font:600 13px Inter,sans-serif;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.mbody .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.mbody .links .btn{background:var(--ink);color:#fff}
+.mbody .links .btn.hot{background:var(--hot)}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+</style>
+<dialog id="dlg" aria-label="Project details"><button class="x" id="x" aria-label="Close">×</button><div id="dview"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const P=[
+{id:"rcb",t:"RCB Valuation Model",c:"Analytics",v:"bars",d:"What is a cricket franchise worth? A comparable-company valuation of Royal Challengers Bengaluru's brand, benchmarked against actual 2026 figures.",m:"A franchise valued like a listed company",b:["Comparable-company method applied to an IPL franchise","Benchmarked against real 2026 valuation figures","Built as a working Excel model"],k:["Excel","Valuation","Financial modelling"],g:"https://github.com/rishabcv-eng/-ipl-rcb-valuation"},
+{id:"traffic",t:"SmartTraffic",c:"Analytics",v:"junction",d:"Adaptive signal control for lane-less Indian traffic, where two-wheelers filter into gaps and discharge two or three abreast.",m:"Standard PCU over-states two-wheeler flow by 56%",b:["Models discharge from vehicle width and headway, not a fixed PCU factor","Conventional factor over-allocates green by 21.5% at Indian traffic mixes","Optimises people moved per second of green, with a fairness term"],k:["Python","Simulation","Optimisation"],g:"https://github.com/rishabcv-eng/SmartTraffic"},
+{id:"body",t:"Body Composition from Two Photos",c:"AI & ML",v:"gauge",d:"Body-fat % and lean mass from a front and side photo, validated against clinical DXA scans. Runs fully on your device.",m:"2.84% mean error vs DXA",b:["Beats the best tape-measure formula (3.16%) without a tape","1.4 MB model, about 16 ms per run in the browser","Trained on 11,701 DXA scans and 2,018 scanned bodies"],k:["Python","Computer vision","ML"],g:"https://github.com/rishabcv-eng/bodycomp",l:"https://rishabcv-eng.github.io/bodycomp/"},
+{id:"rul",t:"Fleet RUL Predictor",c:"AI & ML",v:"decay",d:"Predicts how many operating cycles equipment has left before it fails, and ranks the whole fleet by urgency.",m:"Maintenance before failure, not after",b:["Learns degradation from run-to-failure histories","Uses NASA's C-MAPSS turbofan benchmark","Operator dashboard ranked by urgency"],k:["Python","ML","Dashboards"],g:"https://github.com/rishabcv-eng/fleet-rul-predictor"},
+{id:"prayaan",t:"PRAYAAN",c:"AI & ML",v:"route",d:"Every city bus becomes a moving urban sensor. Built for Smart India Hackathon 2026, problem statement SIH26124.",m:"Smart India Hackathon 2026",b:["Edge modules collect GPS, air quality, vibration and camera data","On-device ML flags potholes and civic issues","Live dashboard for planners, operators and citizens"],k:["Python","FastAPI","React","ML"],g:"https://github.com/rishabcv-eng/prayaan"},
+{id:"eventhive",t:"EventHive",c:"Cloud",v:"flow",d:"Serverless campus event registration on AWS. Students book a seat and get a ticket instantly; organisers get live analytics.",m:"Zero overbooking, near-zero idle cost",b:["S3, CloudFront, API Gateway, Lambda, DynamoDB, SNS","DynamoDB transactions so an event can never be overbooked","Whole stack deployed as code with AWS SAM"],k:["AWS","Serverless","Python"],g:"https://github.com/rishabcv-eng/eventhive-aws-serverless"},
+{id:"loby",t:"LOBY",c:"Systems",v:"wave",d:"A voice-controlled AI assistant that operates a Windows PC the way a person would: apps, browser, files and terminal.",m:"Reads 60+ screen elements in 0.5 s",b:["Whisper speech in, agent plans and acts, speech out","Risk engine asks for a PIN before anything risky","Indexes 199 installed apps on a real laptop"],k:["Python","LLM agents","Automation"],g:"https://github.com/rishabcv-eng/LOBY"},
+{id:"adwall",t:"AdWall",c:"Systems",v:"block",d:"An ad blocker for Chrome, Edge and Brave (Manifest V3) with its own filter compiler, scriptlet engine and dashboard.",m:"20,000+ network rules, ~105,000 domains",b:["Compiled from EasyList, EasyPrivacy and uBlock filters","820 stand-in scripts keep pages from breaking","YouTube ad handling and popup blocking"],k:["JavaScript","Chrome extension"],g:"https://github.com/rishabcv-eng/adwall"},
+{id:"fall",t:"ESP32 Fall Detection",c:"Hardware",v:"spike",d:"A wearable that detects a fall from motion data and raises an alert, with a manual stop button. Team project.",m:"Working prototype",b:["ESP32 with an MPU6050 motion sensor","LED and buzzer alert with a stop button","GPS and GSM alerts being integrated"],k:["C","ESP32","Embedded"]},
+{id:"jet",t:"Jet Arena",c:"Games",v:"jet",d:"Jetpack arena deathmatch in a single HTML file. Bots, survival waves and LAN multiplayer over a phone hotspot.",m:"Zero-dependency multiplayer server",b:["Four arenas with their own hazards","Host-authoritative multiplayer through one Node file","Installable and playable offline"],k:["JavaScript","Node.js","Canvas"],g:"https://github.com/rishabcv-eng/jet-arena"}
+];
+const SK=[["Business side",["Excel","Valuation","Financial modelling","Dashboards","Simulation","Optimisation"]],["Code",["Python","JavaScript","C","Node.js","React","FastAPI"]],["Cloud and AI",["AWS","Serverless","ML","Computer vision","LLM agents","Automation"]]];
+const T=["Internship","Freelance project","Fitness coaching","Something else"];
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=s=>document.getElementById(s);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const fine=matchMedia("(pointer:fine)").matches;
+const hasG=typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined";
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+const MF="JetBrains Mono,monospace",UF="Unbounded,sans-serif";
+
+const V={
+bars:()=>{const h=[52,74,63,88,120];return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice">${h.map((v,i)=>`<rect x="${40+i*46}" y="${160-v}" width="30" height="${v}" rx="4" fill="${i==4?"#ff5631":"#ffffff"}" opacity="${i==4?1:.35+i*.12}"><animate attributeName="height" from="0" to="${v}" dur="1.2s" begin="${i*.12}s" fill="freeze"/><animate attributeName="y" from="160" to="${160-v}" dur="1.2s" begin="${i*.12}s" fill="freeze"/></rect>`).join("")}<line x1="28" y1="160" x2="272" y2="160" stroke="#fff" stroke-width="2"/><text x="220" y="30" fill="#fff" font-family="${MF}" font-size="11">RCB</text></svg>`},
+junction:()=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><rect x="0" y="72" width="300" height="46" fill="#ffffff22"/><rect x="127" y="0" width="46" height="190" fill="#ffffff22"/><line x1="0" y1="95" x2="300" y2="95" stroke="#fff" stroke-dasharray="8 8" opacity=".5"/>${[0,1,2,3,4,5].map(i=>`<circle r="${i%2?3:5}" cy="${82+(i%3)*10}" fill="${i%2?"#ff5631":"#fff"}"><animate attributeName="cx" from="-20" to="320" dur="${3+i*.5}s" begin="${i*.4}s" repeatCount="indefinite"/></circle>`).join("")}<rect x="182" y="40" width="16" height="30" rx="4" fill="#0d0f1a"/><circle cx="190" cy="48" r="4" fill="#ff5631"><animate attributeName="fill" values="#ff5631;#ff5631;#53f29a;#53f29a" dur="4s" repeatCount="indefinite"/></circle></svg>`,
+gauge:()=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet"><path d="M80 150 A70 70 0 0 1 220 150" fill="none" stroke="#ffffff33" stroke-width="16" stroke-linecap="round"/><path d="M80 150 A70 70 0 0 1 220 150" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" from="100" to="32" dur="1.6s" fill="freeze"/></path><text x="150" y="140" text-anchor="middle" fill="#fff" font-family="${UF}" font-weight="900" font-size="28">2.84%</text><text x="150" y="172" text-anchor="middle" fill="#fff" opacity=".7" font-family="${MF}" font-size="11">MAE vs DXA</text></svg>`,
+decay:()=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><line x1="30" y1="140" x2="280" y2="140" stroke="#ff5631" stroke-dasharray="5 5"/><text x="232" y="156" fill="#ff5631" font-family="${MF}" font-size="10">failure</text><path d="M30 40 C110 44 160 60 200 90 S260 136 280 140" fill="none" stroke="#fff" stroke-width="3" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" fill="freeze"/></path><circle r="6" fill="#ff5631"><animateMotion dur="4s" repeatCount="indefinite" path="M30 40 C110 44 160 60 200 90 S260 136 280 140"/></circle></svg>`,
+route:()=>{const p="M20 150 C70 150 70 60 130 70 S190 150 240 110 S270 40 290 40";return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><path d="${p}" fill="none" stroke="#ffffff55" stroke-width="10" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>${[[70,110],[130,70],[200,128],[262,62]].map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="5" fill="#ff5631"><animate attributeName="r" values="5;16;5" dur="2s" begin="${i*.5}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" begin="${i*.5}s" repeatCount="indefinite"/></circle><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#ff5631"/>`).join("")}<rect x="-9" y="-6" width="18" height="12" rx="3" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="${p}"/></rect></svg>`},
+flow:()=>{const n=["S3","API","λ","DB"];return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet"><line x1="40" y1="95" x2="260" y2="95" stroke="#ffffff55" stroke-width="2"/>${n.map((t,i)=>`<rect x="${18+i*72}" y="72" width="46" height="46" rx="10" fill="${i==2?"#0d0f1a":"#ffffff"}" fill-opacity="${i==2?1:.18}" stroke="#fff"/><text x="${41+i*72}" y="101" text-anchor="middle" fill="#fff" font-family="${MF}" font-size="12" font-weight="600">${t}</text>`).join("")}<circle r="5" cy="95" fill="#fff"><animate attributeName="cx" from="40" to="260" dur="1.8s" repeatCount="indefinite"/></circle></svg>`},
+wave:()=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">${Array.from({length:28},(_,i)=>{const h=12+Math.abs(Math.sin(i*.7))*60;return `<rect x="${24+i*9}" y="${95-h/2}" width="5" height="${h}" rx="2.5" fill="${i>10&&i<16?"#ff5631":"#fff"}"><animate attributeName="height" values="${h};${h*.3};${h}" dur="${.8+(i%5)*.15}s" repeatCount="indefinite"/><animate attributeName="y" values="${95-h/2};${95-h*.15};${95-h/2}" dur="${.8+(i%5)*.15}s" repeatCount="indefinite"/></rect>`}).join("")}</svg>`,
+block:()=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">${[0,1,2,3,4,5].map(i=>{const x=30+(i%3)*84,y=30+Math.floor(i/3)*72;return `<g><rect x="${x}" y="${y}" width="72" height="56" rx="8" fill="#ffffff22" stroke="#fff" stroke-dasharray="4 4"/><text x="${x+36}" y="${y+34}" text-anchor="middle" fill="#fff" font-family="${UF}" font-weight="700" font-size="14">AD</text><path d="M${x+14} ${y+10} L${x+58} ${y+46}" stroke="#ff5631" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0;1" keyTimes="0;.2;.85;1" dur="3s" begin="${i*.25}s" repeatCount="indefinite"/></path></g>`}).join("")}</svg>`,
+spike:()=>{let d="M0 110";for(let x=6;x<=300;x+=6){const y=x>140&&x<170?(x%12?30:170):110+Math.sin(x/9)*6;d+=` L${x} ${y}`}return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.7;1" dur="3.5s" repeatCount="indefinite"/></path><text x="20" y="178" fill="#0d0f1a" font-family="${MF}" font-size="11" font-weight="600">FALL DETECTED</text></svg>`},
+jet:()=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><rect x="0" y="160" width="300" height="30" fill="#0d0f1a"/><rect x="40" y="110" width="70" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="190" y="80" width="80" height="8" rx="4" fill="#fff" opacity=".6"/><g><animateTransform attributeName="transform" type="translate" values="60 120;180 50;240 100;60 120" dur="5s" repeatCount="indefinite"/><circle r="9" fill="#fff"/><rect x="-14" y="-4" width="7" height="14" rx="2" fill="#0d0f1a"/><path d="M-11 12 L-14 26 L-8 26 Z" fill="#ff5631"><animate attributeName="opacity" values="1;.3;1" dur=".2s" repeatCount="indefinite"/></path></g></svg>`
+};
+
+const work=$("work"),track=$("track"),fil=$("filters");
+const cats=["All",...new Set(P.map(p=>p.c))];
+let cur="All";
+const drawCards=()=>{track.innerHTML=P.filter(p=>cur==="All"||p.c===cur).map((p,n)=>`<button class="card" type="button" style="--d:${n}" data-id="${p.id}" data-k="${esc(p.k.join("|"))}"><div class="viz"><span class="tagv">${esc(p.c)}</span><span class="idx">${String(P.indexOf(p)+1).padStart(2,"0")}</span>${V[p.v]()}</div><div class="cbody"><b>${esc(p.m)}</b><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="open">Open project <span>→</span></div></div></button>`).join("");fil.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));if(hasG)ScrollTrigger.refresh()};
+fil.innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}<sup>${c==="All"?P.length:P.filter(p=>p.c===c).length}</sup></button>`).join("");
+fil.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;drawCards()});
+
+
+const dlg=$("dlg");
+const openP=id=>{const p=P.find(q=>q.id===id);if(!p)return;$("dview").innerHTML=`<div class="viz">${V[p.v]().replace(/xMidYMid slice/g,"xMidYMid meet")}</div><div class="mbody"><span class="metric">${esc(p.m)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="stack">${p.k.map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="links">${p.g?`<a class="btn" href="${esc(p.g)}" rel="noopener">View code ↗</a>`:`<span style="color:var(--mute)">Team repo, not public</span>`}${p.l?`<a class="btn hot" href="${esc(p.l)}" rel="noopener">Live demo ↗</a>`:""}</div></div>`;if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+track.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openP(c.dataset.id)});
+$("x").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+const cloud=$("cloud"),skmsg=$("skmsg");
+cloud.innerHTML=SK.map(([g,a])=>`<p class="g">${esc(g)}</p>`+a.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("")).join("");
+const hl=s=>{if(s&&cur!=="All"){cur="All";drawCards()}let n=0;track.querySelectorAll(".card").forEach(c=>{const on=!s||c.dataset.k.split("|").includes(s);c.classList.toggle("dim",!on);if(on&&s)n++});cloud.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));skmsg.textContent=s?`${s}: used in ${n} project${n==1?"":"s"}. They're lit up in the work section.`:"Hover or tap a skill to light up the projects that use it."};
+cloud.addEventListener("mouseover",e=>{const b=e.target.closest("button");if(b)hl(b.dataset.s)});
+cloud.addEventListener("mouseleave",()=>hl(null));
+cloud.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=b.getAttribute("aria-pressed")==="true";hl(on?null:b.dataset.s);if(!on&&!fine)work.scrollIntoView()});
+
+const nm=$("name");nm.innerHTML=["Rishab","C V"].map(w=>`<span class="ln" aria-hidden="true">${[...w].map(ch=>ch===" "?" ":`<span class="ch">${ch}</span>`).join("")}</span>`).join("");
+const words=["analyst","builder","strategist","coach"];let wi=0;const rot=$("rot");
+setInterval(()=>{wi=(wi+1)%words.length;const w=words[wi];let i=0;const sc=setInterval(()=>{rot.textContent=w.split("").map((c,j)=>j<i?c:"abcdefghijklmnopqrstuvwxyz"[Math.random()*26|0]).join("");if(++i>w.length){clearInterval(sc);rot.textContent=w}},40)},2600);
+
+const mq=$("marq");mq.innerHTML=Array(2).fill(["Data analytics","Valuation models","Machine learning","AWS serverless","Web apps","Fitness coaching","Freelance","Open to internships"].map(t=>`<span>${t}</span>`).join("")).join("");
+let mx0=0,vel=0,lastY=scrollY;
+const mloop=()=>{const dy=scrollY-lastY;lastY=scrollY;vel+=(dy*.4-vel)*.1;mx0-=1+Math.abs(vel)*1.2;const half=mq.scrollWidth/2;if(-mx0>half)mx0+=half;mq.style.transform=`translateX(${mx0}px)`;if(!reduce)requestAnimationFrame(mloop)};
+requestAnimationFrame(mloop);
+
+const man=$("manifesto");
+man.innerHTML=man.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(Boolean).map(t=>/^\s+$/.test(t)?t:`<span class="w">${t}</span>`).join("");
+const mws=[...man.querySelectorAll(".w")];
+const manUp=()=>{const r=man.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(k*mws.length);mws.forEach((w,i)=>w.classList.toggle("on",i<n||reduce))};
+addEventListener("scroll",manUp,{passive:true});manUp();
+
+const out=$("out"),cmd=$("cmd");
+const line=(h,cls)=>{const d=document.createElement("div");if(cls)d.className=cls;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight};
+const go=id=>{const el=$(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:reduce?"auto":"smooth"}),350)};
+const C={
+help:()=>line(`<span class="d">commands:</span>\n  whoami     about me\n  projects   list my work\n  open &lt;n&gt;   open project n\n  music      toggle the soundtrack\n  hire       internships\n  freelance  freelance work\n  coach      fitness coaching\n  skills     what I use\n  contact    get in touch\n  github     my repos\n  linkedin   my profile\n  clear      clear screen`),
+whoami:()=>line(`Rishab C V · CSE, VIT Chennai\nData × business × code. Aiming at analyst → consulting.\nOff-screen: <span class="h">sports</span> and the <span class="h">gym</span>.`),
+projects:()=>line(P.map((p,i)=>`  <span class="h">${i+1}</span>  ${esc(p.t)} <span class="d">· ${esc(p.c)}</span>`).join("\n")+`\n<span class="d">type "open 3" to open one</span>`),
+open:a=>{const n=parseInt(a)-1;if(P[n]){line(`opening ${esc(P[n].t)}...`,"d");setTimeout(()=>openP(P[n].id),300)}else line("usage: open 1 to "+P.length,"h")},
+music:()=>{toggleMusic();line(playing?"♪ soundtrack on. the particles move to the beat ↑":"soundtrack off.","d")},
+hire:()=>{line(`Internships: business analysis, data analytics, consulting.\n→ jumping to contact`);setTopic("Internship");go("contact")},
+freelance:()=>{line(`Freelance: data cleaning, Excel models, websites, scripts.\n→ jumping to contact`);setTopic("Freelance project");go("contact")},
+coach:()=>{line(`Online coaching: plan, diet guidance, weekly check-ins.\n→ jumping to contact`);setTopic("Fitness coaching");go("contact")},
+skills:()=>{line(SK.map(([g,a])=>`<span class="h">${esc(g)}</span>: ${a.map(esc).join(", ")}`).join("\n"));go("skills")},
+contact:()=>{line(`email: <span class="h">rishabcv@gmail.com</span>\n→ jumping to the form`);go("contact")},
+github:()=>line(`<a href="https://github.com/rishabcv-eng" rel="noopener">github.com/rishabcv-eng ↗</a>`),
+linkedin:()=>line(`<a href="https://www.linkedin.com/in/rishab-cv/" rel="noopener">linkedin.com/in/rishab-cv ↗</a>`),
+clear:()=>{out.innerHTML=""},
+sudo:a=>line(a.includes("hire")?`<span class="h">permission granted.</span> great choice. type "hire".`:"nice try.","d"),
+ls:()=>C.projects(),sports:()=>line("always up for a game. and leg day.","d")
+};
+const run=raw=>{const s=raw.trim();if(!s)return;line(`<span class="p">❯</span> ${esc(s)}`);const [c,...r]=s.toLowerCase().split(/\s+/);(C[c]||(()=>line(`command not found: ${esc(c)}. try "help"`,"d")))(r.join(" "))};
+$("tform").addEventListener("submit",e=>{e.preventDefault();run(cmd.value);cmd.value=""});
+$("hints").innerHTML=["help","whoami","projects","music","hire","coach"].map(h=>`<button type="button">${h}</button>`).join("");
+$("hints").addEventListener("click",e=>{const b=e.target.closest("button");if(b)run(b.textContent)});
+line(`<span class="d">rcv-shell 1.0 · type a command or tap one below</span>`);
+let typed=false;
+const autoType=()=>{if(typed)return;typed=true;let t="whoami",i=0;const ty=setInterval(()=>{cmd.value=t.slice(0,++i);if(i>=t.length){clearInterval(ty);setTimeout(()=>{run(t);cmd.value=""},300)}},90)};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){autoType();o.disconnect()}},{threshold:.4}).observe(out);
+
+const email="rishabcv@gmail.com",tp=$("topics");
+function setTopic(t){tp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("mailto").href=`mailto:${email}?subject=${encodeURIComponent(t+" enquiry")}`;$("subj").value=t+" enquiry from your website";$("topicField").value=t}
+tp.innerHTML=T.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+tp.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTopic(b.dataset.t)});
+setTopic(T[0]);
+document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>setTopic(a.dataset.topic)));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(email);$("copied").textContent="Copied. Talk soon."}catch(e){$("copied").textContent="Copy didn't work here. Select the address instead."}});
+$("yr").textContent=new Date().getFullYear();
+
+const numObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,to=+el.dataset.n,s=el.dataset.s||"",dec=to%1?2:0,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);numObs.unobserve(el)}),{threshold:.4});
+document.querySelectorAll("[data-n]").forEach(el=>numObs.observe(el));
+
+const curEl=$("cur");
+if(fine){addEventListener("mousemove",e=>{curEl.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+document.addEventListener("mouseover",e=>{const card=!!e.target.closest(".card");curEl.classList.toggle("view",card);curEl.classList.toggle("big",!card&&!!e.target.closest("a,button,input,textarea"))});
+document.querySelectorAll(".mag").forEach(b=>{b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});b.addEventListener("mouseleave",()=>{b.style.transform=""})})}
+
+const prog=$("prog");addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+
+
+let actx=null,master=null,playing=false,timer=null,nextT=0,step=0;
+const BPM=84,SP=60/BPM/2;
+const CH=[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,64]];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const ARP=[0,2,1,3,2,1,3,2];
+const setupAudio=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;actx=new C();master=actx.createGain();master.gain.value=0;const comp=actx.createDynamicsCompressor();const rev=actx.createConvolver();const len=actx.sampleRate*2.6,ir=actx.createBuffer(2,len,actx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)}rev.buffer=ir;const wet=actx.createGain();wet.gain.value=.35;master.connect(comp);master.connect(rev);rev.connect(wet);wet.connect(comp);comp.connect(actx.destination);return true};
+const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+const pad=(notes,t,dur)=>{const f=actx.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1100,t+dur*.6);f.frequency.linearRampToValueAtTime(600,t+dur);const g=actx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.8);g.gain.setValueAtTime(.05,t+dur-.5);g.gain.linearRampToValueAtTime(0,t+dur+.4);f.connect(g);g.connect(master);notes.forEach(n=>[-6,6].forEach(dt=>{const o=actx.createOscillator();o.type="sawtooth";o.frequency.value=mf(n);o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+dur+.5)}))};
+const pluck=(n,t,v)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=mf(n);env(g,t,.005,v,.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.6)};
+const bass=(n,t)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=mf(n);env(g,t,.02,.22,.7);o.connect(g);g.connect(master);o.start(t);o.stop(t+.8)};
+const kick=t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);env(g,t,.003,.5,.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)};
+const hat=(t,v)=>{const b=actx.createBuffer(1,actx.sampleRate*.05,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();s.buffer=b;f.type="highpass";f.frequency.value=7000;env(g,t,.001,v,.05);s.connect(f);f.connect(g);g.connect(master);s.start(t)};
+const sched=()=>{while(nextT<actx.currentTime+.15){const bar=Math.floor(step/8)%4,s8=step%8,ch=CH[bar],t=nextT;if(s8===0)pad(ch,t,SP*8);if(s8===0||s8===5)bass(ch[0]-12,t);if(s8===0||s8===4){kick(t);setTimeout(()=>{pulse=1},Math.max(0,(t-actx.currentTime)*1000))}if(s8%2===1)hat(t,.025);if(step>=16)pluck(ch[ARP[s8]]+12,t,s8%2?.035:.05);nextT+=SP;step++}};
+const toggleMusic=()=>{if(!actx&&!setupAudio())return;const b=$("mus");if(!playing){actx.resume();nextT=actx.currentTime+.1;step=0;master.gain.cancelScheduledValues(actx.currentTime);master.gain.setValueAtTime(master.gain.value,actx.currentTime);master.gain.linearRampToValueAtTime(.55,actx.currentTime+1.5);timer=setInterval(sched,25);playing=true}else{master.gain.cancelScheduledValues(actx.currentTime);master.gain.setValueAtTime(master.gain.value,actx.currentTime);master.gain.linearRampToValueAtTime(0,actx.currentTime+.6);const tm=timer;setTimeout(()=>{clearInterval(tm);if(!playing)actx.suspend()},700);playing=false}b.setAttribute("aria-pressed",playing);b.setAttribute("aria-label",playing?"Pause music":"Play music")};
+$("mus").addEventListener("click",toggleMusic);
+let setShape=()=>{};let pulse=0;
+
+const initGL=()=>{if(typeof THREE==="undefined")return;const cv=$("gl");let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=9;
+const N=innerWidth<700?3200:6000;
+const rnd=()=>Math.random()*2-1;
+const textPts=()=>{const c=document.createElement("canvas"),w=600,h=240;c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#000";x.font="900 190px Unbounded, Arial Black, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("RCV",w/2,h/2+8);const d=x.getImageData(0,0,w,h).data,pts=[];for(let y=0;y<h;y+=2)for(let i=0;i<w;i+=2)if(d[(y*w+i)*4+3]>128)pts.push([(i-w/2)/96,-(y-h/2)/96,rnd()*.3]);const o=[];for(let i=0;i<N;i++){const p=pts[(Math.random()*pts.length)|0]||[0,0,0];o.push(p[0]+rnd()*.03,p[1]+rnd()*.03,p[2])}return o};
+const globe=()=>{const o=[],g=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-i/(N-1)*2,r=Math.sqrt(1-y*y),t=g*i,s=i%7?2.5:2.5+Math.random()*.4;o.push(Math.cos(t)*r*s,y*s,Math.sin(t)*r*s)}return o};
+const dumb=()=>{const o=[];for(let i=0;i<N;i++){const k=Math.random();if(k<.2){const a=Math.random()*6.283,rr=.16*Math.sqrt(Math.random());o.push(rnd()*2.1,Math.cos(a)*rr,Math.sin(a)*rr)}else{const side=k<.6?-1:1,a=Math.random()*6.283,rr=1.05*Math.sqrt(Math.random());o.push(side*(2.2+Math.random()*.5),Math.cos(a)*rr,Math.sin(a)*rr)}}return o};
+const helix=()=>{const o=[];for(let i=0;i<N;i++){const t=(i/N)*Math.PI*8,s=i%2?1:-1,rung=i%9===0,f=rung?rnd():s;o.push(t/4-3.14+rnd()*.05,Math.cos(t)*1.3*f,Math.sin(t)*1.3*f)}return o};
+const SH=[textPts(),globe(),dumb(),helix()];
+const pos=new Float32Array(N*3),col=new Float32Array(N*3),seed=new Float32Array(N);
+SH[0].forEach((v,i)=>pos[i]=v+rnd()*6);
+const cA=new THREE.Color("#ffffff"),cB=new THREE.Color("#ff5631"),cC=new THREE.Color("#9fb3ff");
+for(let i=0;i<N;i++){const c=i%11===0?cB:i%5===0?cC:cA;col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;seed[i]=Math.random()}
+const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+const spr=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.4,"rgba(255,255,255,.8)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const mat=new THREE.PointsMaterial({size:.07,vertexColors:true,map:spr,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+const pts=new THREE.Points(geo,mat);scene.add(pts);
+let si=0,mouse={x:9,y:9},tgtRot={x:0,y:0},last=performance.now();
+setShape=i=>{si=i};
+const stage=$("stage");let baseS=1;
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const cr=cv.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=2*9*Math.tan(22.5*Math.PI/180)/h;const top=sr.top,bot=sr.bottom,cxp=sr.left+sr.width/2-cr.left,cyp=(top+bot)/2-cr.top;pts.position.x=(cxp-w/2)*k;pts.position.y=-(cyp-h/2)*k;const s=Math.min(1.4,sr.width*k*1.25/6.4,(bot-top)*k*.92/5.2);baseS=Math.max(.3,s);pts.scale.setScalar(baseS)};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const hero=$("top");
+hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width*2-1,ny=-((e.clientY-r.top)/r.height*2-1);tgtRot={x:-ny*.25,y:nx*.4};const v=new THREE.Vector3(nx,ny,.5).unproject(cam),dir=v.sub(cam.position).normalize(),dist=-cam.position.z/dir.z,p=cam.position.clone().add(dir.multiplyScalar(dist));pts.worldToLocal(p);mouse={x:p.x,y:p.y}});
+hero.addEventListener("pointerleave",()=>{mouse={x:99,y:99};tgtRot={x:0,y:0}});
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
+const cycle=setInterval(()=>{if(vis)setShape((si+1)%SH.length)},4200);
+let t=0;
+const loop=now=>{requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;const tg=SH[si],a=pos;
+for(let i=0;i<N;i++){const j=i*3,sp=.035+seed[i]*.05;let tx=tg[j],ty=tg[j+1],tz=tg[j+2];tx+=Math.sin(t*1.3+seed[i]*20)*.02;ty+=Math.cos(t*1.1+seed[i]*20)*.02;const dx=a[j]-mouse.x,dy=a[j+1]-mouse.y,d2=dx*dx+dy*dy;if(d2<1.1){const f=(1.1-d2)*.55;tx+=dx*f*1.6;ty+=dy*f*1.6;tz+=f*1.2}a[j]+=(tx-a[j])*sp;a[j+1]+=(ty-a[j+1])*sp;a[j+2]+=(tz-a[j+2])*sp}
+pulse*=.9;pts.scale.setScalar(baseS*(1+pulse*.06));geo.attributes.position.needsUpdate=true;
+const spin=si===1||si===3?t*.25:Math.sin(t*.4)*.18;pts.rotation.y+=((tgtRot.y+spin)-pts.rotation.y)*.05;pts.rotation.x+=(tgtRot.x+(si===2?Math.sin(t*.6)*.3:0)-pts.rotation.x)*.05;
+R.render(scene,cam)};
+if(reduce){SH[0].forEach((v,i)=>pos[i]=v);geo.attributes.position.needsUpdate=true;size();R.render(scene,cam)}else requestAnimationFrame(loop)};
+
+const splitH=()=>{document.querySelectorAll(".split").forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="sw"><span>${esc(w)}</span></span>`).join(" ")})};
+splitH();
+
+const intro=()=>{const chs=nm.querySelectorAll(".ch");if(hasG&&!reduce){gsap.from(chs,{yPercent:110,rotate:8,opacity:0,stagger:.045,duration:1.1,ease:"expo.out"});gsap.from(".hello,.role,.cta",{y:30,opacity:0,duration:1,delay:.4,stagger:.12,ease:"expo.out"});
+document.querySelectorAll(".split").forEach(h=>gsap.from(h.querySelectorAll(".sw>span"),{yPercent:110,duration:1,stagger:.06,ease:"expo.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
+if(innerWidth>860)gsap.utils.toArray(".hat").forEach((h,i,arr)=>{if(i<arr.length-1)gsap.to(h,{scale:.94,filter:"brightness(.7)",ease:"none",scrollTrigger:{trigger:arr[i+1],start:"top bottom",end:"top 120px",scrub:true}})});
+
+gsap.from(".form",{y:60,rotate:2,opacity:0,duration:1,ease:"expo.out",scrollTrigger:{trigger:"#contact",start:"top 70%"}});
+gsap.from("footer .huge",{yPercent:60,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:"footer",start:"top 90%"}});setTimeout(()=>ScrollTrigger.refresh(),300)}};
+
+const ld=$("load"),ln=$("ln"),lb=$("lb");
+let lp=0;const lt0=performance.now(),LD=reduce?200:1500;
+const lstep=now=>{const k=Math.min(1,(now-lt0)/LD);lp=Math.round((1-Math.pow(1-k,3))*100);ln.textContent=lp;lb.style.width=lp+"%";if(k<1)requestAnimationFrame(lstep);else{ld.classList.add("out");setTimeout(()=>{ld.style.display="none"},950);intro()}};
+const start=()=>{try{initGL()}catch(e){}drawCards();requestAnimationFrame(lstep)};
+(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]):Promise.resolve()).then(start);
+
+}
+</script>
+</body>
+</html>
