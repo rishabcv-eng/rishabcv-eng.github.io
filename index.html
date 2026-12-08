@@ -146,7 +146,7 @@ a{color:inherit}
 @media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="about"><div class="wrap intro">
-<p class="big" id="manifesto">I'm a CSE student who cares about the <em>business</em> behind the code. Valuation models, ML in the browser, serverless apps on AWS. Aiming at analyst, then consulting and strategy. Off-screen it's sports and the gym.</p>
+<p class="big" id="manifesto">I'm a CSE student who cares about the <em>business</em> behind the code. Valuation models, ML in the browser, serverless apps on AWS. Aiming for analyst roles, then consulting and strategy. Off-screen it's sports and the gym.</p>
 <div class="term" role="region" aria-label="Interactive terminal">
 <div class="bar"><i></i><i></i><i></i><span>talk to my terminal</span></div>
 <div id="out" aria-live="polite"></div>
@@ -229,8 +229,8 @@ a{color:inherit}
 <div class="nums">
 <div><strong data-n="10">0</strong><span>projects shipped</span></div>
 <div><strong data-n="2.84" data-s="%">0</strong><span>body-fat error vs DXA</span></div>
-<div><strong data-n="56" data-s="%">0</strong><span>traffic model gap found</span></div>
-<div><strong data-n="20" data-s="k+">0</strong><span>ad-block rules compiled</span></div>
+<div><strong data-n="56" data-s="%">0</strong><span>overstatement found in a standard traffic model</span></div>
+<div><strong data-n="20" data-s="k+">0</strong><span>ad-blocking rules compiled</span></div>
 </div></div>
 <div><div class="cloud" id="cloud"></div><p id="skmsg" aria-live="polite">Hover or tap a skill to light up the projects that use it.</p></div>
 </div></section>
@@ -331,7 +331,7 @@ dialog .viz{height:250px}
 const P=[
 {id:"rcb",t:"RCB Valuation Model",c:"Analytics",v:"bars",d:"What is a cricket franchise worth? A comparable-company valuation of Royal Challengers Bengaluru's brand, benchmarked against actual 2026 figures.",m:"A franchise valued like a listed company",b:["Comparable-company method applied to an IPL franchise","Benchmarked against real 2026 valuation figures","Built as a working Excel model"],k:["Excel","Valuation","Financial modelling"],g:"https://github.com/rishabcv-eng/-ipl-rcb-valuation"},
 {id:"traffic",t:"SmartTraffic",c:"Analytics",v:"junction",d:"Adaptive signal control for lane-less Indian traffic, where two-wheelers filter into gaps and discharge two or three abreast.",m:"Standard PCU over-states two-wheeler flow by 56%",b:["Models discharge from vehicle width and headway, not a fixed PCU factor","Conventional factor over-allocates green by 21.5% at Indian traffic mixes","Optimises people moved per second of green, with a fairness term"],k:["Python","Simulation","Optimisation"],g:"https://github.com/rishabcv-eng/SmartTraffic"},
-{id:"body",t:"Body Composition from Two Photos",c:"AI & ML",v:"gauge",d:"Body-fat % and lean mass from a front and side photo, validated against clinical DXA scans. Runs fully on your device.",m:"2.84% mean error vs DXA",b:["Beats the best tape-measure formula (3.16%) without a tape","1.4 MB model, about 16 ms per run in the browser","Trained on 11,701 DXA scans and 2,018 scanned bodies"],k:["Python","Computer vision","ML"],g:"https://github.com/rishabcv-eng/bodycomp",l:"https://rishabcv-eng.github.io/bodycomp/"},
+{id:"body",t:"Body Composition from Two Photos",c:"AI & ML",v:"gauge",d:"Body-fat % and lean mass from a front and side photo, validated against clinical DXA scans. Runs fully on your device.",m:"2.84% mean error vs DXA",b:["Matches or beats the best tape-measure formula (3.16%), with no tape","1.4 MB model, about 16 ms per run in the browser","Trained on 11,701 DXA scans and 2,018 scanned bodies"],k:["Python","Computer vision","ML"],g:"https://github.com/rishabcv-eng/bodycomp",l:"https://rishabcv-eng.github.io/bodycomp/"},
 {id:"rul",t:"Fleet RUL Predictor",c:"AI & ML",v:"decay",d:"Predicts how many operating cycles equipment has left before it fails, and ranks the whole fleet by urgency.",m:"Maintenance before failure, not after",b:["Learns degradation from run-to-failure histories","Uses NASA's C-MAPSS turbofan benchmark","Operator dashboard ranked by urgency"],k:["Python","ML","Dashboards"],g:"https://github.com/rishabcv-eng/fleet-rul-predictor"},
 {id:"prayaan",t:"PRAYAAN",c:"AI & ML",v:"route",d:"Every city bus becomes a moving urban sensor. Built for Smart India Hackathon 2026, problem statement SIH26124.",m:"Smart India Hackathon 2026",b:["Edge modules collect GPS, air quality, vibration and camera data","On-device ML flags potholes and civic issues","Live dashboard for planners, operators and citizens"],k:["Python","FastAPI","React","ML"],g:"https://github.com/rishabcv-eng/prayaan"},
 {id:"eventhive",t:"EventHive",c:"Cloud",v:"flow",d:"Serverless campus event registration on AWS. Students book a seat and get a ticket instantly; organisers get live analytics.",m:"Zero overbooking, near-zero idle cost",b:["S3, CloudFront, API Gateway, Lambda, DynamoDB, SNS","DynamoDB transactions so an event can never be overbooked","Whole stack deployed as code with AWS SAM"],k:["AWS","Serverless","Python"],g:"https://github.com/rishabcv-eng/eventhive-aws-serverless"},
@@ -404,7 +404,7 @@ const line=(h,cls)=>{const d=document.createElement("div");if(cls)d.className=cl
 const go=id=>{const el=$(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:reduce?"auto":"smooth"}),350)};
 const C={
 help:()=>line(`<span class="d">commands:</span>\n  whoami     about me\n  projects   list my work\n  open &lt;n&gt;   open project n\n  music      toggle the soundtrack\n  hire       internships\n  freelance  freelance work\n  coach      fitness coaching\n  skills     what I use\n  contact    get in touch\n  github     my repos\n  linkedin   my profile\n  clear      clear screen`),
-whoami:()=>line(`Rishab C V · CSE, VIT Chennai\nData × business × code. Aiming at analyst → consulting.\nOff-screen: <span class="h">sports</span> and the <span class="h">gym</span>.`),
+whoami:()=>line(`Rishab C V · CSE, VIT Chennai\nData × business × code. Aiming for analyst roles, then consulting.\nOff-screen: <span class="h">sports</span> and the <span class="h">gym</span>.`),
 projects:()=>line(P.map((p,i)=>`  <span class="h">${i+1}</span>  ${esc(p.t)} <span class="d">· ${esc(p.c)}</span>`).join("\n")+`\n<span class="d">type "open 3" to open one</span>`),
 open:a=>{const n=parseInt(a)-1;if(P[n]){line(`opening ${esc(P[n].t)}...`,"d");setTimeout(()=>openP(P[n].id),300)}else line("usage: open 1 to "+P.length,"h")},
 music:()=>{toggleMusic();line(playing?"♪ soundtrack on. the particles move to the beat ↑":"soundtrack off.","d")},
